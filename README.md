@@ -244,7 +244,7 @@ ARVP validates each layer of the autonomous robotics stack end-to-end through ta
 > **Prerequisites:** Docker Desktop · ports 80, 3000, 8000–8008, 9090 free
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/autonomous-robotics-validation-platform.git
+git clone https://github.com/Niyati001/autonomous-robotics-validation-platform.git
 cd autonomous-robotics-validation-platform
 
 cp .env.example .env
@@ -502,7 +502,7 @@ Faults can be chained into **campaigns** — multi-step orchestrated scenarios w
 
 ```
 robots              — Robot registry (UUID, status, fleet_id, capabilities)
-telemetry_events    — ⚡ PARTITIONED BY MONTH · BRIN indexed (append-only TS)
+telemetry_events    — PARTITIONED BY MONTH · BRIN indexed (append-only TS)
 simulation_runs     — Run metadata (status, world, robot count, duration)
 faults              — Injected faults with cascading relationships
 validation_runs     — Test suite results (pass rate, recommendations, regression)
@@ -513,7 +513,7 @@ audit_log           — Immutable security audit trail
 notifications       — Alert delivery history and webhook status
 ```
 
-`telemetry_events` is range-partitioned by month — time-range queries only scan relevant partitions. BRIN (Block Range INdex) keeps index overhead near-zero for append-only writes.
+`telemetry_events` is range-partitioned by month — time-range queries only scan relevant partitions. BRIN (Block Range Index) keeps index overhead near-zero for append-only writes.
 
 ---
 
